@@ -1,0 +1,131 @@
+<Window x:Class="BianLu.ToastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:BianLu"
+        Title="边录通知" Width="388" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
+        WindowStartupLocation="Manual" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="ToastPrimaryButton" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="15,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" CornerRadius="10" Background="{DynamicResource ThemeBrush_2F7DFF}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ThemeBrush_4B91FF}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ThemeBrush_2366DB}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ToastSecondaryButton" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeBrush_DDE6F6}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Padding" Value="13,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" CornerRadius="10" Background="Transparent" BorderBrush="{DynamicResource ThemeBrush_26FFFFFF}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ThemeBrush_1AFFFFFF}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ThemeBrush_2AFFFFFF}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ToastIconButton" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="28" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeBrush_93A5BE}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bg" CornerRadius="9" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource ThemeBrush_1FFFFFFF}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Outer" Margin="18" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="SlideTransform" Y="14" />
+        </Grid.RenderTransform>
+        <Border CornerRadius="20" Background="{DynamicResource ThemeBrush_FF0D1625}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="26" ShadowDepth="7" Direction="270" Opacity="0.55" Color="#000000" />
+            </Border.Effect>
+        </Border>
+        <Border CornerRadius="20" BorderBrush="{DynamicResource ThemeBrush_2DFFFFFF}" BorderThickness="1"
+                Background="{DynamicResource ToastPanelGradient}">
+            <Grid>
+                <StackPanel Margin="15,14,11,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="IconBadge" Width="38" Height="38" CornerRadius="12" Background="{DynamicResource ThemeBrush_2F7DFF}" VerticalAlignment="Top">
+                            <local:IconGlyph x:Name="ToastIcon" Width="20" Height="20" Kind="Crop" Foreground="White" StrokeThickness="1.9" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="11,0,8,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="TitleText" Text="截图已保存" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource ThemeBrush_F8FAFF}" />
+                            <TextBlock x:Name="SubtitleText" Text="已保存到默认截图文件夹" FontSize="11" Foreground="{DynamicResource ThemeBrush_99ACC8}" Margin="0,3,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Style="{StaticResource ToastIconButton}" AutomationProperties.Name="关闭通知" Click="CloseButton_Click" ToolTip="关闭" VerticalAlignment="Top">
+                            <local:IconGlyph Kind="Close" Width="12" Height="12" Foreground="{DynamicResource ThemeBrush_9DAEC6}" StrokeThickness="1.8" />
+                        </Button>
+                    </Grid>
+                    <Border x:Name="PreviewHost" Margin="0,12,0,0" CornerRadius="12" Height="124" ClipToBounds="True"
+                            Background="{DynamicResource ThemeBrush_FF0A1220}" BorderBrush="{DynamicResource ThemeBrush_20FFFFFF}" BorderThickness="1" Visibility="Collapsed">
+                        <Image x:Name="PreviewImage" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel x:Name="ButtonRow" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                        <Button x:Name="SecondaryButton" Style="{StaticResource ToastSecondaryButton}" Click="SecondaryButton_Click" Margin="0,0,8,0" />
+                        <Button x:Name="PrimaryButton" Style="{StaticResource ToastPrimaryButton}" Click="PrimaryButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+                <Border x:Name="LifeTrack" Height="2" VerticalAlignment="Bottom" Margin="20,0,20,0" CornerRadius="1" Background="{DynamicResource ThemeBrush_0FFFFFFF}" ClipToBounds="True">
+                    <Border x:Name="LifeBar" Height="2" HorizontalAlignment="Left" CornerRadius="1" Background="{DynamicResource ThemeBrush_6AABFF}" Width="320" />
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

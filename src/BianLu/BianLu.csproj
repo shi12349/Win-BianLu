@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>BianLu</AssemblyName>
+    <RootNamespace>BianLu</RootNamespace>
+    <Product>边录</Product>
+    <AssemblyTitle>边录 · by拾遗 - 悬浮录屏与截图</AssemblyTitle>
+    <Description>轻巧挂边的录屏与截图悬浮球 · by拾遗</Description>
+    <Version>1.1.7</Version>
+    <FileVersion>1.1.7.0</FileVersion>
+    <InformationalVersion>1.1.7</InformationalVersion>
+    <Authors>拾遗</Authors>
+    <Company>拾遗</Company>
+    <Copyright>by拾遗 · 2026</Copyright>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);WFO1000;WFAC010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+</Project>
